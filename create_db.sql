@@ -1,5 +1,5 @@
-CREATE DATABASE IF NOT EXISTS fitness_app;
-USE fitness_app;
+CREATE DATABASE IF NOT EXISTS health;
+USE health;
 
 CREATE TABLE IF NOT EXISTS workout_types (
     id INT AUTO_INCREMENT PRIMARY KEY,
