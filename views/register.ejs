@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= appData.appName %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+    <h1><%= appData.appName %></h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/workouts">View Workouts</a>
+        <a href="/workouts/add">Add Workout</a>
+
+        <span style="float:right;">
+
+            <% if (!session || !session.userId) { %>
+                <!-- user NOT logged in -->
+                <a href="/users/login">Login</a>
+                <a href="/users/register">Register</a>
+            <% } else { %>
+                <!-- user IS logged in -->
+                <span>Welcome, <%= session.username %></span>
+                <a href="/users/logout">Logout</a>
+            <% } %>
+
+        </span>
+
+    </nav>
+</header>
+<main>
+<h2>Register</h2>
+
+<% if (error) { %>
+    <p style="color:red;"><%= error %></p>
+<% } %>
+
+<form method="post" action="/users/register">
+
+    <label>First Name:</label>
+    <input type="text" name="first_name" required>
+
+    <label>Last Name:</label>
+    <input type="text" name="last_name" required>
+
+    <label>Email:</label>
+    <input type="email" name="email" required>
+
+    <label>Username:</label>
+    <input type="text" name="username" required>
+
+    <label>Password:</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">Register</button>
+</form>
+
+<p>Already have an account? <a href="/users/login">Log in here.</a></p>
+
+</main>
+</body>
+</html>

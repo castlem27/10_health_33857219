@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= appData.appName %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+    <h1><%= appData.appName %></h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/workouts">View Workouts</a>
+        <a href="/workouts/add">Add Workout</a>
+
+        <span style="float:right;">
+
+            <% if (!session || !session.userId) { %>
+                <!-- user NOT logged in -->
+                <a href="/users/login">Login</a>
+                <a href="/users/register">Register</a>
+            <% } else { %>
+                <!-- user IS logged in -->
+                <span>Welcome, <%= session.username %></span>
+                <a href="/users/logout">Logout</a>
+            <% } %>
+
+        </span>
+
+    </nav>
+</header>
+<main>
+
+
+<h2>About This App</h2>
+
+<p>
+    This Health & Fitness Tracking App was created as part of a programming module using 
+    <strong>Node.js</strong>, <strong>Express</strong>, <strong>EJS</strong>, and <strong>MySQL</strong>.
+    The purpose of the application is to help users track their fitness activities in a simple, clear, and organised way.
+</p>
+
+<p>
+    Users can record workouts, search their past entries, and monitor progress over time. 
+    The design focuses on being clean, minimal, and easy to use — without unnecessary features.
+</p>
+
+<h3>Features</h3>
+<ul>
+    <li>Create an account and log in securely</li>
+    <li>Add workouts such as running, gym sessions, cycling, and more</li>
+    <li>View all recorded workouts in a simple list</li>
+    <li>Search workouts by type or notes</li>
+</ul>
+
+
+<p>
+    Skills demonstrated in this project:
+</p>
+
+<ul>
+    <li>Backend development with Node.js & Express</li>
+    <li>Database design and SQL queries</li>
+    <li>User authentication with sessions and password hashing</li>
+    <li>Frontend templating with EJS</li>
+</ul>
+
+
+
+</main>
+</body>
+</html>

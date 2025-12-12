@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= appData.appName %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+    <h1><%= appData.appName %></h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/workouts">View Workouts</a>
+        <a href="/workouts/add">Add Workout</a>
+         <span style="float:right;">
+
+            <% if (!session || !session.userId) { %>
+                <!-- user NOT logged in -->
+                <a href="/users/login">Login</a>
+                <a href="/users/register">Register</a>
+            <% } else { %>
+                <!-- user IS logged in -->
+                <span>Welcome, <%= session.username %></span>
+                <a href="/users/logout">Logout</a>
+            <% } %>
+
+        </span>
+    </nav>
+</header>
+<main>
+
+
+<h2>Welcome to <%= appData.appName %></h2>
+<p>Track your workouts, stay accountable, see your progress over time.</p>
+
+<p>
+    <a href="/workouts">View your workouts</a> |
+    <a href="/workouts/add">Log a new workout</a>
+</p>
+
+</main>
+</body>
+</html>

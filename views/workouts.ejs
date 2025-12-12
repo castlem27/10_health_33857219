@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= appData.appName %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+    <h1><%= appData.appName %></h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/workouts">View Workouts</a>
+        <a href="/workouts/add">Add Workout</a>
+
+        <span style="float:right;">
+
+            <% if (!session || !session.userId) { %>
+                <!-- user NOT logged in -->
+                <a href="/users/login">Login</a>
+                <a href="/users/register">Register</a>
+            <% } else { %>
+                <!-- user IS logged in -->
+                <span>Welcome, <%= session.username %></span>
+                <a href="/users/logout">Logout</a>
+            <% } %>
+
+        </span>
+
+    </nav>
+</header>
+<main>
+
+
+<<h1>Your Workouts</h1>
+
+    <form method="get" action="/workouts">
+        <input type="text" name="search" placeholder="Search by type or notes" value="<%= search %>">
+        <button type="submit">Search</button>
+    </form>
+
+    <table border="1">
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Duration (min)</th>
+            <th>Notes</th>
+        </tr>
+        <% workouts.forEach(function(w) { %>
+            <tr>
+                <td><%= w.date.toISOString().slice(0,10) %></td>
+                <td><%= w.workout_type %></td>
+                <td><%= w.duration_minutes %></td>
+                <td><%= w.notes %></td>
+            </tr>
+        <% }); %>
+    </table>
+
+    <p><a href="/workouts/add">Add another workout</a></p>
+</main>
+
+</body>
+</html>

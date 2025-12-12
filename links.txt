@@ -1,0 +1,6 @@
+home=https://www.doc.gold.ac.uk/usr/451/
+about=https://www.doc.gold.ac.uk/usr/451/about
+workouts=https://www.doc.gold.ac.uk/usr/451/workouts
+workoutsadd=https://www.doc.gold.ac.uk/usr/451/workouts/workoutsadd
+login=https://www.doc.gold.ac.uk/usr/451/users/login
+register=https://www.doc.gold.ac.uk/usr/451/users/register

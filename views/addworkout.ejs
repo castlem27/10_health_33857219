@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title><%= appData.appName %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header>
+    <h1><%= appData.appName %></h1>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/workouts">View Workouts</a>
+        <a href="/workouts/add">Add Workout</a>
+
+        <span style="float:right;">
+
+            <% if (!session || !session.userId) { %>
+                <!-- user NOT logged in -->
+                <a href="/users/login">Login</a>
+                <a href="/users/register">Register</a>
+            <% } else { %>
+                <!-- user IS logged in -->
+                <span>Welcome, <%= session.username %></span>
+                <a href="/users/logout">Logout</a>
+            <% } %>
+
+        </span>
+
+    </nav>
+</header>
+<main>
+
+<h2>Add a New Workout</h2>
+
+<form method="post" action="/workouts/add">
+    <label>Date:</label>
+    <input type="date" name="date" required>
+
+    <label>Workout type:</label>
+    <select name="workout_type_id" required>
+        <% workoutTypes.forEach(function(type) { %>
+            <option value="<%= type.id %>"><%= type.name %></option>
+        <% }); %>
+    </select>
+
+    <label>Duration (minutes):</label>
+    <input type="number" name="duration_minutes" min="1" required>
+
+    <label>Notes:</label>
+    <textarea name="notes"></textarea>
+
+    <button type="submit">Save workout</button>
+</form>
+
+
+    </main>
+</body>
+</html>
