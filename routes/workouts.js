@@ -2,7 +2,6 @@
 const express = require('express');
 const router = express.Router();
 
-// if you want to protect workouts, you can re-use this
 const redirectLogin = (req, res, next) => {
     if (!req.session || !req.session.userId) {
         return res.redirect('/users/login');
@@ -10,7 +9,6 @@ const redirectLogin = (req, res, next) => {
     next();
 };
 
-// LIST WORKOUTS  --> GET /workouts
 router.get('/', redirectLogin, (req, res, next) => {
     const db = global.db;
     const userId = req.session.userId;  // assume logged in
@@ -37,7 +35,7 @@ router.get('/', redirectLogin, (req, res, next) => {
     });
 });
 
-// SHOW "Add workout" form  --> GET /workouts/add
+
 router.get('/add', redirectLogin, (req, res, next) => {
     const db = global.db;
 
@@ -53,7 +51,7 @@ router.get('/add', redirectLogin, (req, res, next) => {
     });
 });
 
-// HANDLE form submit       --> POST /workouts/add
+
 router.post('/add', redirectLogin, (req, res, next) => {
     const db = global.db;
 
@@ -71,7 +69,7 @@ router.post('/add', redirectLogin, (req, res, next) => {
 
     db.query(sql, [userId, workout_type_id, date, duration_minutes, notes], (err, result) => {
         if (err) return next(err);
-        res.redirect('/workouts');  // this now hits router.get('/') above
+        res.redirect('/workouts');  
     });
 });
 
